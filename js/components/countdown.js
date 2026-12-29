@@ -124,7 +124,7 @@ const miniCd = (ts) => {
 
 const nextRace = () => {
   if (!S.races?.length) return "";
-  const r = S.races.find((x) => !S.res[x.round]);
+  const r = S.races.find((x) => !isDone(x));
   if (!r)
     return `<div class="next end"><span class="fg">🏁</span><div><small>Stagione 2026</small><h3>Campionato finito</h3><p>Tutte le ${S.races.length} gare sono state disputate. Appuntamento alla prossima stagione!</p></div></div>`;
   const tz = circuitTz(r),

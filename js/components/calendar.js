@@ -4,7 +4,7 @@ function cal() {
     L = S.ds[0],
     T = S.cs[0],
     lc = L?.Constructors?.at(-1);
-  const nx = S.races.find((x) => !S.res[x.round]);
+  const nx = S.races.find((x) => !isDone(x));
   const dash =
     `<div class="dash"><div class="dc2"><small>Stagione 2026</small><b class="big">${done}<span>/${tot}</span></b><div class="bar2"><i style="width:${(done / tot) * 100}%"></i></div><small>gare disputate</small></div>` +
     (L
@@ -27,7 +27,7 @@ function cal() {
               `<span style="--tc:${col(y.Constructor.constructorId)}" title="${y.Driver.givenName} ${y.Driver.familyName} · ${y.Constructor.name}"><i class="m${i + 2}">${i + 2}°</i>${ph(y.Driver)}<span class="mx"><em class="mn">${y.Driver.givenName} ${y.Driver.familyName}</em><small class="mt">${ticon(y.Constructor.constructorId, y.Constructor.name, 16)} ${y.Constructor.name}</small></span></span>`,
           )
           .join("")}</div>`
-      : `<div class="w soon">${n ? "⏱ Prossima gara" : "In programma"}</div>`;
+      : `<div class="w soon">${isDone(r) ? "Risultati non ancora salvati" : n ? "⏱ Prossima gara" : "In programma"}</div>`;
     return `<a class="rc${n ? " nx" : ""}" href="#/race/${r.round}"><span class="rn">${r.round}</span><div class="rt"><span class="fg">${flag(c.country)}</span><small>${fd(r)}${S.sp[r.round] ? " · <u>SPRINT</u>" : ""}</small></div><h3>${r.raceName}</h3><p>${c.locality}, ${c.country}</p>${win}</a>`;
   };
   A.innerHTML = `<h2>Calendario e risultati</h2>${champBox("d")}${champBox("c")}${dash}${nextRace()}${fbox("Cerca gara, circuito, paese, vincitore…")}<div class="grid rg">${S.races.map(card).join("")}</div>`;

@@ -1,10 +1,11 @@
 // Classifiche ricalcolate dai risultati reali (gare + sprint): non dipendono dal ritardo
 // dell'API sulle classifiche e usano lo spareggio ufficiale (più vittorie, poi più 2°, 3°…).
-function rebuildStandings(apiD, apiC) {
+function rebuildStandings(apiD, apiC, apiRound) {
   const rounds = Object.keys(S.res)
     .map(Number)
     .sort((a, b) => a - b);
-  if (!rounds.length) return { d: apiD, c: apiC };
+  // se le classifiche salvate sono più avanti dei risultati, valgono quelle
+  if (!rounds.length || apiRound > rounds.at(-1)) return { d: apiD, c: apiC };
   const D = {},
     C = {};
   const slot = (M, id, base) =>
@@ -87,6 +88,26 @@ function rebuildStandings(apiD, apiC) {
     );
   return { d: nd, c: nc };
 }
+// Gare già corse ma assenti nei JSON salvati: chiede i dati direttamente all'API
+async function fillMissing() {
+  const late = S.races.some(
+    (r) =>
+      !S.res[r.round] &&
+      new Date(r.date + "T" + (r.time || "23:59:59Z")).getTime() <
+        Date.now() - 3 * 36e5,
+  );
+  if (!late) return;
+  for (const [k, key] of [
+    ["results", "res"],
+    ["qualifying", "q"],
+    ["sprint", "sp"],
+  ])
+    try {
+      Object.assign(S[key], byRound(await F1.fetchLive(k)));
+    } catch (e) {
+      console.warn("Dati live non disponibili:", k, e.message);
+    }
+}
 async function init() {
   const L = (k) => F1.load(k).catch(() => null);
   const [ra, dr, pho, re, qu, sp, dsd, csd] = await Promise.all(F1.CORE.map(L));
@@ -96,9 +117,11 @@ async function init() {
   S.res = byRound(re);
   S.q = byRound(qu);
   S.sp = byRound(sp);
-  const st = rebuildStandings(ds(dsd), cs(csd));
+  await fillMissing();
+  const st = rebuildStandings(ds(dsd), cs(csd), +dsd?.round || 0);
   S.ds = st.d;
   S.cs = st.c;
+  S.sr = Math.min(+dsd?.round || 0, +csd?.round || 0);
   S.dc = Object.fromEntries(
     S.ds.map((s) => [s.Driver.driverId, s.Constructors?.at(-1)?.constructorId]),
   );
@@ -109,4 +132,7 @@ async function init() {
     );
   }
 }
-const lastDone = () => Math.max(0, ...Object.keys(S.res).map(Number));
+const lastDone = () =>
+  Math.max(0, S.sr || 0, ...Object.keys(S.res).map(Number));
+// Gara corsa: ha i risultati, oppure le classifiche salvate la includono già
+const isDone = (r) => !!S.res[r.round] || +r.round <= (S.sr || 0);

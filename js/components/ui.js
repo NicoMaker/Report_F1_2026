@@ -96,7 +96,7 @@ const ticon = (id, name = "", s) => {
 // Titolo mondiale: "final" = stagione finita, "clinched" = matematico con gare ancora da correre, "open" = ancora aperto.
 // Punti massimi ancora in palio: pilota 25 a gara + 8 a sprint; squadra 25+18 a gara + 8+7 a sprint.
 const titles = () => {
-  const rem = S.races.filter((r) => !S.res[r.round]),
+  const rem = S.races.filter((r) => !isDone(r)),
     sp = rem.filter((r) => r.Sprint || S.sp[r.round]).length;
   const mk = (list, perRace, perSprint) => {
     const [a, b] = list,
@@ -138,7 +138,16 @@ const champBox = (kind) => {
       (t.state === "final"
         ? `Stagione conclusa · ${t.a.points} pt${t.b ? ` · +${t.gap} su ${who}` : ""}`
         : `Con ancora ${t.left} gar${t.left === 1 ? "a" : "e"} da disputare · ${t.a.points} pt, +${t.gap} su ${who} (restano al massimo ${t.max} pt)`);
-  return `<a class="champ" href="#/${d ? "driver/" + w.driverId : "team/" + w.constructorId}" style="--tc:${col(c || "x")}"><span class="cup">🏆</span>${d ? ph(w) : ticon(w.constructorId, w.name, 56)}<div><small>${t.state === "final" ? "CAMPIONE DEL MONDO" : "TITOLO MATEMATICO"}</small><b>${msg}</b><span>${sub}</span></div></a>`;
+  // bilancio della stagione: solo a campionato finito e con i risultati di tutte le gare
+  let season = "";
+  if (t.state === "final") {
+    const n = tally(kind, d ? w.driverId : w.constructorId),
+      full = S.races.every((r) => S.res[r.round]);
+    season = full
+      ? `<span>${n.w} vittorie · ${n.w + n.s + n.t} podi · ${n.p} pole</span>`
+      : `<span>${t.a.wins} vittorie</span>`;
+  }
+  return `<a class="champ" href="#/${d ? "driver/" + w.driverId : "team/" + w.constructorId}" style="--tc:${col(c || "x")}"><span class="cup">🏆</span>${d ? ph(w) : ticon(w.constructorId, w.name, 56)}<div><small>${t.state === "final" ? "CAMPIONE DEL MONDO" : "TITOLO MATEMATICO"}</small><b>${msg}</b>${season}<span>${sub}</span></div></a>`;
 };
 // Etichetta "CAMPIONE" per le pagine pilota/squadra: compare solo se quel pilota/squadra ha chiuso il titolo
 // (kind "d" piloti, "c" costruttori). "final" = stagione finita, "clinched" = campione matematico con gare ancora da correre.
