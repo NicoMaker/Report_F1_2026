@@ -107,7 +107,8 @@ async function race(n, tab = "res") {
       : '<p class="mut">Nessuna sprint in questo weekend.</p>';
   }
   if (tab === "laps") {
-    const l = (await wait(F1.load("laps_" + n).catch(() => null)))?.Races?.[0]?.Laps;
+    const l = (await wait(F1.load("laps_" + n).catch(() => null)))?.Races?.[0]
+      ?.Laps;
     if (!l?.length) h += none;
     else {
       const ids = [...new Set(l[0].Timings.map((t) => t.driverId))],
@@ -154,8 +155,8 @@ async function race(n, tab = "res") {
     }
   }
   if (tab === "pit") {
-    const p = (await wait(F1.load("pitstops_" + n).catch(() => null)))?.Races?.[0]
-      ?.PitStops;
+    const p = (await wait(F1.load("pitstops_" + n).catch(() => null)))
+      ?.Races?.[0]?.PitStops;
     h += p?.length
       ? tbl(
           ["Pilota", "Sosta", "Giro", "Ora", "Durata"],
@@ -176,9 +177,11 @@ async function race(n, tab = "res") {
       : none;
   }
   if (tab === "st") {
-    const [a, b] = await wait(Promise.all(
-      ["dstand_", "cstand_"].map((k) => F1.load(k + n).catch(() => null)),
-    ));
+    const [a, b] = await wait(
+      Promise.all(
+        ["dstand_", "cstand_"].map((k) => F1.load(k + n).catch(() => null)),
+      ),
+    );
     h += a
       ? `<div class="two"><div><h3>Piloti</h3>${tbl(
           ["#", "Pilota", "Pt"],

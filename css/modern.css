@@ -496,25 +496,106 @@ u.tag {
   color: var(--red);
 }
 /* caricamento */
-@property --p{syntax:'<number>';inherits:true;initial-value:0}
-.ld{color:var(--mut);text-align:center;padding:60px 0}
-.ld svg{display:block;width:min(280px,85%);margin:0 auto 14px;overflow:visible}
-.ld .l{opacity:0;animation:2.4s steps(1) infinite}
-.ld .l0{animation-name:ld-l0}
-@keyframes ld-l0{8%{opacity:1}68%{opacity:0}}
-.ld .l1{animation-name:ld-l1}
-@keyframes ld-l1{18%{opacity:1}68%{opacity:0}}
-.ld .l2{animation-name:ld-l2}
-@keyframes ld-l2{28%{opacity:1}68%{opacity:0}}
-.ld .l3{animation-name:ld-l3}
-@keyframes ld-l3{38%{opacity:1}68%{opacity:0}}
-.ld .l4{animation-name:ld-l4}
-@keyframes ld-l4{48%{opacity:1}68%{opacity:0}}
-.ld{--p:0;transition:--p 1s ease-out}
-.ld .orb{transform-origin:120px 120px;transform:rotate(calc(var(--p) * -3.6deg))}
-.ld .pg{stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p))}
-.ld b{display:block;font-size:1.6rem;color:var(--fg)}
-@media (prefers-reduced-motion:reduce){.ld *{animation:none!important}.ld .l{opacity:1}}
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.ld {
+  color: var(--mut);
+  text-align: center;
+  padding: 60px 0;
+}
+.ld svg {
+  display: block;
+  width: min(280px, 85%);
+  margin: 0 auto 14px;
+  overflow: visible;
+}
+.ld .l {
+  opacity: 0;
+  animation: 2.4s steps(1) infinite;
+}
+.ld .l0 {
+  animation-name: ld-l0;
+}
+@keyframes ld-l0 {
+  8% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0;
+  }
+}
+.ld .l1 {
+  animation-name: ld-l1;
+}
+@keyframes ld-l1 {
+  18% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0;
+  }
+}
+.ld .l2 {
+  animation-name: ld-l2;
+}
+@keyframes ld-l2 {
+  28% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0;
+  }
+}
+.ld .l3 {
+  animation-name: ld-l3;
+}
+@keyframes ld-l3 {
+  38% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0;
+  }
+}
+.ld .l4 {
+  animation-name: ld-l4;
+}
+@keyframes ld-l4 {
+  48% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0;
+  }
+}
+.ld {
+  --p: 0;
+  transition: --p 1s ease-out;
+}
+.ld .orb {
+  transform-origin: 120px 120px;
+  transform: rotate(calc(var(--p) * -3.6deg));
+}
+.ld .pg {
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p));
+}
+.ld b {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld * {
+    animation: none !important;
+  }
+  .ld .l {
+    opacity: 1;
+  }
+}
 @keyframes run {
   to {
     background-position: -200% 0;
@@ -830,12 +911,52 @@ table,
 }
 
 /* pulsante tema: mostra il tema a cui si passa */
-#th#th{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;flex:none;border-radius:50%;cursor:pointer;background:linear-gradient(160deg,#bfe6ff,#fff3cf);border:1px solid #ffd36b;box-shadow:0 0 14px -2px #ffb00088;transition:transform .2s}
-:root[data-theme="light"] #th#th{background:linear-gradient(160deg,#0b1440,#2b2f6b);border-color:#4a55a8;box-shadow:0 4px 12px -4px #0b1440aa}
-#th#th:hover{transform:scale(1.08)}
-#th#th:focus-visible{outline:2px solid #e10600;outline-offset:2px}
-#th svg{width:24px;height:24px;animation:th-in .45s ease-out}
-#th .lu,:root[data-theme="light"] #th .so{display:none}
-:root[data-theme="light"] #th .lu{display:block}
-@keyframes th-in{from{transform:rotate(-90deg) scale(.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){#th svg{animation:none}}
+#th#th {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(160deg, #bfe6ff, #fff3cf);
+  border: 1px solid #ffd36b;
+  box-shadow: 0 0 14px -2px #ffb00088;
+  transition: transform 0.2s;
+}
+:root[data-theme="light"] #th#th {
+  background: linear-gradient(160deg, #0b1440, #2b2f6b);
+  border-color: #4a55a8;
+  box-shadow: 0 4px 12px -4px #0b1440aa;
+}
+#th#th:hover {
+  transform: scale(1.08);
+}
+#th#th:focus-visible {
+  outline: 2px solid #e10600;
+  outline-offset: 2px;
+}
+#th svg {
+  width: 24px;
+  height: 24px;
+  animation: th-in 0.45s ease-out;
+}
+#th .lu,
+:root[data-theme="light"] #th .so {
+  display: none;
+}
+:root[data-theme="light"] #th .lu {
+  display: block;
+}
+@keyframes th-in {
+  from {
+    transform: rotate(-90deg) scale(0.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #th svg {
+    animation: none;
+  }
+}
