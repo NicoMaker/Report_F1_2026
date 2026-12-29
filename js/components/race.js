@@ -29,6 +29,16 @@ async function race(n, tab = "res") {
     `<div class="tabs">${TABS.map(([k, l]) => `<a href="#/race/${n}/${k}" class="${k === tab ? "on" : ""}">${l}</a>`).join("")}</div>`;
   const none =
     '<p class="mut">Dati non ancora disponibili per questa sessione.</p>';
+  const wait = (p) => {
+    const t = setTimeout(() => {
+      A.innerHTML = h + LD;
+      prog(0);
+    }, 150);
+    return p.finally(() => {
+      prog(100);
+      clearTimeout(t);
+    });
+  };
   if (tab === "res") {
     const x = S.res[n]?.Results;
     h += x
@@ -97,7 +107,7 @@ async function race(n, tab = "res") {
       : '<p class="mut">Nessuna sprint in questo weekend.</p>';
   }
   if (tab === "laps") {
-    const l = (await F1.load("laps_" + n).catch(() => null))?.Races?.[0]?.Laps;
+    const l = (await wait(F1.load("laps_" + n).catch(() => null)))?.Races?.[0]?.Laps;
     if (!l?.length) h += none;
     else {
       const ids = [...new Set(l[0].Timings.map((t) => t.driverId))],
@@ -144,7 +154,7 @@ async function race(n, tab = "res") {
     }
   }
   if (tab === "pit") {
-    const p = (await F1.load("pitstops_" + n).catch(() => null))?.Races?.[0]
+    const p = (await wait(F1.load("pitstops_" + n).catch(() => null)))?.Races?.[0]
       ?.PitStops;
     h += p?.length
       ? tbl(
@@ -166,9 +176,9 @@ async function race(n, tab = "res") {
       : none;
   }
   if (tab === "st") {
-    const [a, b] = await Promise.all(
+    const [a, b] = await wait(Promise.all(
       ["dstand_", "cstand_"].map((k) => F1.load(k + n).catch(() => null)),
-    );
+    ));
     h += a
       ? `<div class="two"><div><h3>Piloti</h3>${tbl(
           ["#", "Pilota", "Pt"],

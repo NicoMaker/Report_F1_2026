@@ -2,9 +2,10 @@
 (function () {
   var root = document.documentElement,
     el = document.getElementById("intro");
-  if (!el) return;
+  if (!el) return introEnd();
   if (!root.classList.contains("intro-on")) {
     el.remove();
+    introEnd();
     return;
   }
   var reduce =
@@ -17,6 +18,7 @@
     if (done) return;
     done = true;
     el.classList.add("out");
+    introEnd();
     setTimeout(function () {
       el.remove();
       root.classList.remove("intro-on");

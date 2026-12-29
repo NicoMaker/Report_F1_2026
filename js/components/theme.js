@@ -6,6 +6,10 @@
     if (T) r.dataset.theme = T;
   } catch (e) {}
   r.classList.add("intro-on");
+  // si risolve quando l'intro è terminata (vedi js/intro.js)
+  window.introDone = new Promise(function (ok) {
+    window.introEnd = ok;
+  });
   addEventListener("pageshow", function (e) {
     if (e.persisted) location.reload();
   });

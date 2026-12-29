@@ -104,13 +104,14 @@ async function fillMissing() {
   ])
     try {
       Object.assign(S[key], byRound(await F1.fetchLive(k)));
+      prog({ res: 93, q: 96, sp: 99 }[key]);
     } catch (e) {
       console.warn("Dati live non disponibili:", k, e.message);
     }
 }
 async function init() {
   const L = (k) => F1.load(k).catch(() => null);
-  const [ra, dr, pho, re, qu, sp, dsd, csd] = await Promise.all(F1.CORE.map(L));
+  const [ra, dr, pho, re, qu, sp, dsd, csd] = await track(F1.CORE.map(L));
   S.races = ra?.Races || [];
   S.drivers = dr?.Drivers || [];
   S.photos = pho || {};
