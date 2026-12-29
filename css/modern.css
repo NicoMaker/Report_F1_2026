@@ -525,8 +525,7 @@ u.tag {
 /* intro: sempre scura, testo sempre chiaro e leggibile */
 .intro {
   background:
-    radial-gradient(600px 400px at 50% 40%, #e1060033, transparent 70%),
-    #050505 !important;
+    radial-gradient(600px 400px at 50% 40%, #e1060033, transparent 70%), #050505 !important;
   --i-fg: #f4f2ee;
   color: #fff !important;
 }
