@@ -522,10 +522,22 @@ u.tag {
     background-position: -200% 0;
   }
 }
-/* intro */
+/* intro: sempre scura, testo sempre chiaro e leggibile */
 .intro {
   background:
-    radial-gradient(600px 400px at 50% 40%, #e1060033, transparent 70%), #050505 !important;
+    radial-gradient(600px 400px at 50% 40%, #e1060033, transparent 70%),
+    #050505 !important;
+  --i-fg: #f4f2ee;
+  color: #fff !important;
+}
+.intro h2,
+.intro p,
+.intro small,
+.intro span {
+  color: #fff !important;
+}
+.intro p {
+  color: #b8b6b2 !important;
 }
 .intro h2 b {
   background: var(--grad);

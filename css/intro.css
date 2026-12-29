@@ -36,6 +36,14 @@
   --i-glow: rgba(225, 6, 0, 0.18);
   --i-track: rgba(225, 6, 0, 0.14);
 }
+/* L'intro ha sempre sfondo scuro (vedi modern.css): testo sempre chiaro anche in tema light */
+:root[data-theme="light"] .intro {
+  --i-bg: #050505;
+  --i-fg: #f4f2ee;
+  --i-mut: #a8a6a2;
+  --i-glow: rgba(225, 6, 0, 0.3);
+  --i-track: rgba(225, 6, 0, 0.18);
+}
 html.intro-on .intro {
   display: flex;
 }
